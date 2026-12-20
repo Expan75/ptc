@@ -1,0 +1,24 @@
+[project]
+name = "ptc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "click>=8.5.1",
+]
+
+[project.scripts]
+ptc = "src.ptc.core.cli:cli"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.1.0",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.15.8",
+    "ty>=0.0.26",
+]
+
+[tool.pytest]
+markers = ["e2e: test full usage without component isolation"]

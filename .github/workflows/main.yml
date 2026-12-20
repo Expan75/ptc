@@ -1,0 +1,40 @@
+name: main
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v3
+      - uses: astral-sh/setup-uv@v7
+
+      - name: install dependencies
+        run: just sync
+
+      - name: run static analysis checks
+        run: just check
+
+      - name: run tests
+        run: just test
+
+      - name: build release candidate
+        run: just build
+
+  release:
+    needs: [build]
+    if: github.event_name == "push"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: release-drafter/release-drafter@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
