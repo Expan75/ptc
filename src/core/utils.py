@@ -1,5 +1,5 @@
 import pathlib
-from ptc.core.types import Component, Render, RenderOutputChannel
+from .types import Component, Render, RenderOutputChannel
 
 
 def directory(

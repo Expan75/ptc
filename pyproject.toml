@@ -9,7 +9,10 @@ dependencies = [
 ]
 
 [project.scripts]
-ptc = "src.ptc.core.cli:cli"
+ptc = "src.core.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [dependency-groups]
 dev = [

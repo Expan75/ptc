@@ -2,8 +2,8 @@ import click
 import os
 import runpy
 
-from ptc.core.component import get_components, _COMPONENT_REGISTRY
-from ptc.core.template import get_templates, _TEMPLATE_REGISTRY
+from .component import get_components, _COMPONENT_REGISTRY
+from .template import get_templates, _TEMPLATE_REGISTRY
 
 
 @click.group()

@@ -49,7 +49,7 @@ def library_template(args: dict) -> None:
         f'\n'
         f'@template\n'
         f'def welcome(args: dict) -> None:\n'
-        f'    directory("{lib_path}", greeting)\n'
+        f'    directory(".", greeting)\n'
     )
 
 

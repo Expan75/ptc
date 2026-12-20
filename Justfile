@@ -1,4 +1,4 @@
-app_dir := "ptc"
+app_dir := "src/core"
 app_name := "ptc"
 
 set dotenv-load
@@ -7,7 +7,7 @@ set dotenv-load
 default:
   @just --list --unsorted
 
-[group("install")] 
+[group("install")]
 sync:
   uv sync
 
@@ -24,16 +24,16 @@ clean:
   find . -type f -name "*.pyo" -delete
 
 [group("build")]
-build: clean sync 
-  uv build 
+build: clean sync
+  uv build
 
 [group("build")]
 dev: sync
   docker compose up -d
-  uv run litestar --app {{app_dir}}.app:app run --debug --reload
+  uv run {{app_dir}}.app:app run --debug --reload
 
 [group("build")]
-check: 
+check:
   uv run ty check {{app_dir}}
   uv run ruff check {{app_dir}}
 
@@ -43,12 +43,16 @@ fix:
 
 [group("test")]
 test-unit *args:
-  uv run pytest -n auto -m "not e2e" {{app_dir}} {{args}}
+  .venv/bin/python -m pytest -n auto -m "not e2e" src/core
 
 [group("test")]
 test-e2e *args:
-  uv run pytest -n auto -m e2e {{app_dir}} {{args}}
+  .venv/bin/python -m pytest -n auto -m e2e {{app_dir}} {{args}}
 
 [group("test")]
 test: test-e2e
-  uv run pytest -n auto -m "not e2e" --cov {{app_dir}}
+  .venv/bin/python -m pytest -n auto -m "not e2e" --cov src/core
+
+[group("dev")]
+run:
+  .venv/bin/python -m src.core.cli

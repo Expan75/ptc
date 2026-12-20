@@ -1,1 +1,0 @@
-"""ptc core module - moved inside src directory"""
