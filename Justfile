@@ -47,7 +47,7 @@ test-unit *args:
 
 [group("test")]
 test-e2e *args:
-  .venv/bin/python -m pytest -n auto -m e2e {{app_dir}} {{args}}
+  .venv/bin/python -m pytest -n auto -m e2e src/e2e {{args}}
 
 [group("test")]
 test: test-e2e

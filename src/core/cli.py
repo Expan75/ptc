@@ -1,6 +1,7 @@
 import click
 import os
 import runpy
+import pathlib
 
 from .component import get_components, _COMPONENT_REGISTRY
 from .template import get_templates, _TEMPLATE_REGISTRY
@@ -15,9 +16,32 @@ def cli():
 @cli.command()
 @click.argument("path", type=click.Path())
 def init(path):
-    """Initialize a new folder at the given path."""
-    os.makedirs(path, exist_ok=True)
-    click.echo(f"Initialized folder at: {path}")
+    """Initialize a new folder with example component and template.
+    Creates a non-empty directory with example @component and @template
+    decorated functions based on the library boilerplate.
+    """
+    lib_path = pathlib.Path(path)
+    lib_path.mkdir(parents=True, exist_ok=True)
+    
+    # Create a hello world component file
+    component_path = lib_path / "hello.py"
+    component_path.write_text(
+        'from src.core.component import component\n\n'
+        '@component\n'
+        'def hello_component() -> str:\n'
+        '    """A hello component."""\n'
+        '    return "Hello from component!"\n'
+    )
+    
+    # Create a template file
+    template_path = lib_path / "welcome.py"
+    template_path.write_text(
+        'from src.core.template import template\n\n'
+        '@template\n'
+        'def welcome_template(args: dict) -> None:\n'
+        '    """A welcome template."""\n'
+        '    print("Welcome!")\n'
+    )
 
 
 def _find_python_files(base_path):
@@ -46,7 +70,6 @@ def _execute_python_file(filepath):
 @click.argument("path", type=click.Path(exists=True))
 def compile(path):
     """Traverse a filepath and interpret each .py file found.
-    
     Also registers any @component and @template decorated functions
     found in the executed files.
     """
