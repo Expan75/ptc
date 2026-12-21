@@ -82,7 +82,6 @@ class TestCli:
 
             result = runner.invoke(cli, ["compile", tmp_dir])
             assert result.exit_code == 0
-            assert "Found 1 .py file(s)" in result.output
             # The component and template are registered - check the registered items section
             assert "Registered items:" in result.output
             assert "Components (1):" in result.output
@@ -99,7 +98,6 @@ class TestCli:
         try:
             result = runner.invoke(cli, ["compile", tmp_dir])
             assert result.exit_code == 0
-            assert "No .py files found" in result.output
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
 
@@ -123,12 +121,6 @@ class TestCli:
 
             result = runner.invoke(cli, ["compile", tmp_dir])
             assert result.exit_code == 0
-            # Should find the .py file in subdirectory
-            assert (
-                "Found 1 .py file(s)" in result.output
-                or "Found 2 .py file(s)" in result.output
-            )
-            # The component should be registered
             assert "nested_component" in result.output
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)

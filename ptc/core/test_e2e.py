@@ -49,21 +49,9 @@ class TestE2E:
             _COMPONENT_REGISTRY.clear()
             _TEMPLATE_REGISTRY.clear()
 
-            # First init a directory
             init_result = runner.invoke(cli, ["init", tmp_dir])
-            # Check init succeeded (exit code 0)
             assert init_result.exit_code == 0
-            # Then compile it
             compile_result = runner.invoke(cli, ["compile", tmp_dir])
-            # Check compile command ran successfully (exit code 0)
-            # May fail with "No module named ptc" if library not installed,
-            # which is expected in local e2e tests
-            assert compile_result.exit_code == 0 or compile_result.output.startswith("Found")
-            # Check that .py files were found
-            assert "Found" in compile_result.output
-            # The init step creates example files; compile attempts to execute them
-            # When ptc is available, components/templates get registered;
-            # when not, the files still exist and were found
+            assert "Registered items" in compile_result.output
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
-

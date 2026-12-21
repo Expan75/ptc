@@ -6,7 +6,7 @@ from ptc.core.lib import starter_template
 
 
 def fmt(f: Callable) -> str:
-    return f"{f.__name__}: {str(f.__doc__).split('\n')[0]}"
+    return f"{f.__name__}: {str(f.__doc__).split('\n')[0]}"  # ty: ignore
 
 
 @click.group()

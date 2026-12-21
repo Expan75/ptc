@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Wrapper to run just test, ignoring any file arguments passed by pre-commit
+just test
+exit $?

@@ -1,0 +1,23 @@
+repos:
+  - repo: local
+    hooks:
+      - id: just-check
+        name: just check
+        entry: .just-hooks/just-check
+        language: system
+        always_run: true
+        stages: [pre-commit, pre-push]
+
+      - id: just-fix
+        name: just fix
+        entry: .just-hooks/just-fix
+        language: system
+        always_run: true
+        stages: [pre-commit, pre-push]
+
+      - id: just-test
+        name: just test
+        entry: .just-hooks/just-test
+        language: system
+        always_run: true
+        stages: [pre-commit, pre-push]

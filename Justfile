@@ -7,6 +7,11 @@ set dotenv-load
 default:
   @just --list --unsorted
 
+[private]
+init:
+  brew install pre-commit
+  pre-commit install
+
 [group("install")]
 sync:
   uv sync
