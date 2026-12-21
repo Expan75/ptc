@@ -11,7 +11,16 @@ def fmt(f: Callable) -> str:
 
 @click.group()
 def cli():
-    """Main CLI entrypoint."""
+    """python-template-components (ptc)
+
+    Examples:
+
+      ptc --help          Show all available commands
+
+      ptc init <path>     Initialize a folder for template components
+
+      ptc compile <path>  Traverse and register template components
+    """
     pass
 
 
@@ -19,8 +28,11 @@ def cli():
 @click.argument("path", type=click.Path())
 def init(path: Path):
     """Initialize a new folder with example component and template.
-    Creates a non-empty directory with example @component and @template
-    decorated functions based on the library boilerplate.
+
+    Examples:
+
+        ptc init ./library : a new library folder with components and templates
+
     """
 
     # Create the directory structure
@@ -31,9 +43,12 @@ def init(path: Path):
 @cli.command()
 @click.argument("path", type=click.Path(exists=True))
 def compile(path):
-    """Traverse a filepath and interpret each .py file found.
-    Also registers any @component and @template decorated functions
-    found in the executed files.
+    """Register all components and templates in a project directory
+
+    Examples:
+
+        ptc compile ./library
+
     """
 
     lib = Library.compile(path)
