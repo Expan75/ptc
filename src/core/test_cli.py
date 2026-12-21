@@ -1,4 +1,5 @@
 """Tests for the ptc CLI."""
+
 import os
 import tempfile
 import shutil
@@ -65,7 +66,7 @@ class TestCli:
                 "@component\n"
                 "def hello_component() -> str:\n"
                 '    """A hello component."""\n'
-                "    return \"Hello from component!\"\n"
+                '    return "Hello from component!"\n'
                 "\n"
                 "@template\n"
                 "def hello_template(args: dict):\n"
@@ -113,14 +114,18 @@ class TestCli:
                     "\n"
                     "@component\n"
                     "def nested_component() -> str:\n"
-                    "    return \"Nested component!\"\n"
+                    '    return "Nested component!"\n'
                 )
 
             result = runner.invoke(cli, ["compile", tmp_dir])
             assert result.exit_code == 0
             # Should find the .py file in subdirectory
-            assert "Found 1 .py file(s)" in result.output or "Found 2 .py file(s)" in result.output
+            assert (
+                "Found 1 .py file(s)" in result.output
+                or "Found 2 .py file(s)" in result.output
+            )
             # The component should be registered
             assert "nested_component" in result.output
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
+

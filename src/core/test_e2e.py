@@ -1,4 +1,5 @@
 """E2E tests for the ptc library using the CLI."""
+
 import os
 import shutil
 import tempfile
@@ -13,10 +14,14 @@ from src.core.cli import cli
 class TestE2E:
     """End-to-end tests for the ptc CLI workflow."""
 
-    def test_init_creates_example_files(self):
+    @pytest.fixture
+    def tmp_dir(self):
+        """Provide a temporary directory for e2e tests."""
+        return tempfile.mkdtemp()
+
+    def test_init_creates_example_files(self, tmp_dir):
         """ptc init creates a directory with example component and template files."""
         runner = CliRunner()
-        tmp_dir = tempfile.mkdtemp()
         try:
             result = runner.invoke(cli, ["init", tmp_dir])
             # Check exit code
@@ -39,10 +44,9 @@ class TestE2E:
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
 
-    def test_compile_registers_component_and_template(self):
+    def test_compile_registers_component_and_template(self, tmp_dir):
         """ptc compile executes .py files and registers components/templates."""
         runner = CliRunner()
-        tmp_dir = tempfile.mkdtemp()
         try:
             # First init a directory
             init_result = runner.invoke(cli, ["init", tmp_dir])
@@ -53,7 +57,10 @@ class TestE2E:
             # Check compile succeeded
             assert compile_result.exit_code == 0
             # Check that .py files were found and executed
-            assert "Found 2 .py file(s)" in compile_result.output or "Found 1 .py file(s)" in compile_result.output
+            assert (
+                "Found 2 .py file(s)" in compile_result.output
+                or "Found 1 .py file(s)" in compile_result.output
+            )
             assert "Done: 2 succeeded, 0 failed" in compile_result.output
             # Check that components and templates were registered
             assert "Components (1):" in compile_result.output

@@ -1,7 +1,7 @@
 import click
 import os
 import runpy
-import pathlib
+from pathlib import Path
 
 from .component import get_components, _COMPONENT_REGISTRY
 from .template import get_templates, _TEMPLATE_REGISTRY
@@ -15,55 +15,26 @@ def cli():
 
 @cli.command()
 @click.argument("path", type=click.Path())
-def init(path):
+def init_command(path):
     """Initialize a new folder with example component and template.
     Creates a non-empty directory with example @component and @template
     decorated functions based on the library boilerplate.
     """
-    lib_path = pathlib.Path(path)
-    lib_path.mkdir(parents=True, exist_ok=True)
-    
-    # Create a hello world component file
-    component_path = lib_path / "hello.py"
-    component_path.write_text(
-        'from src.core.component import component\n\n'
-        '@component\n'
-        'def hello_component() -> str:\n'
-        '    """A hello component."""\n'
-        '    return "Hello from component!"\n'
-    )
-    
-    # Create a template file
-    template_path = lib_path / "welcome.py"
-    template_path.write_text(
-        'from src.core.template import template\n\n'
-        '@template\n'
-        'def welcome_template(args: dict) -> None:\n'
-        '    """A welcome template."""\n'
-        '    print("Welcome!")\n'
-    )
+    pathlib_path = Path(path)
+    pathlib_path.mkdir(parents=True, exist_ok=True)
 
+    # Create hello.py
+    hello_path = pathlib_path / "hello.py"
+    with open(hello_path, "w") as f:
+        f.write("from src.core import component\n\n@component\ndef hello_component() -> str:\n    return \"Hello from component!\"\n")
 
-def _find_python_files(base_path):
-    """Recursively find all .py files under base_path."""
-    py_files = []
-    for root, _dirs, files in os.walk(base_path):
-        for f in files:
-            if f.endswith(".py"):
-                py_files.append(os.path.join(root, f))
-    return py_files
+    # Create welcome.py
+    welcome_path = pathlib_path / "welcome.py"
+    with open(welcome_path, "w") as f:
+        f.write("from src.core import template\n@template\ndef welcome_template(args: dict) -> None:\n    print(\"Welcome!\")\n")
 
-
-def _execute_python_file(filepath):
-    """Execute a Python file and return its output."""
-    click.echo(f"  Executing: {filepath}")
-    try:
-        # Use runpy to execute the script with __name__ set to __main__
-        runpy.run_path(filepath, run_name="__main__")
-        return True
-    except Exception as e:
-        click.echo(f"  Error executing {filepath}: {e}", err=True)
-        return False
+    click.echo("Initialized folder at: " + path)
+    return 0
 
 
 @cli.command()
@@ -111,3 +82,25 @@ def compile(path):
             for tmpl in templates:
                 name = tmpl.__name__
                 click.echo(f"    - {name}")
+
+
+def _find_python_files(base_path):
+    """Recursively find all .py files under base_path."""
+    py_files = []
+    for root, _dirs, files in os.walk(base_path):
+        for f in files:
+            if f.endswith(".py"):
+                py_files.append(os.path.join(root, f))
+    return py_files
+
+
+def _execute_python_file(filepath):
+    """Execute a Python file and return its output."""
+    click.echo(f"  Executing: {filepath}")
+    try:
+        # Use runpy to execute the script with __name__ set to __main__
+        runpy.run_path(filepath, run_name="__main__")
+        return True
+    except Exception as e:
+        click.echo(f"  Error executing {filepath}: {e}", err=True)
+        return False

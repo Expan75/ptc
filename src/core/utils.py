@@ -2,9 +2,7 @@ import pathlib
 from .types import Component, Render, RenderOutputChannel
 
 
-def directory(
-    filepath: str | pathlib.Path, *components: Component
-) -> Render:
+def directory(filepath: str | pathlib.Path, *components: Component) -> Render:
     """Helper for creating a directory and before resolving components.
 
     Takes in a filepath and a list of components, creating a new directory
@@ -25,3 +23,4 @@ def directory(
         component()
 
     return Render(channel=RenderOutputChannel.FILESYSTEM)
+

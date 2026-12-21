@@ -43,16 +43,15 @@ fix:
 
 [group("test")]
 test-unit *args:
-  .venv/bin/python -m pytest -n auto -m "not e2e" src/core
+  .venv/bin/python -m pytest -n auto -m "not e2e" src/core --cov src/core
 
 [group("test")]
 test-e2e *args:
-  .venv/bin/python -m pytest -n auto -m e2e src/e2e {{args}}
+  .venv/bin/python -m pytest -n auto -m e2e src/core/test_e2e.py {{args}}
 
 [group("test")]
-test: test-e2e
-  .venv/bin/python -m pytest -n auto -m "not e2e" --cov src/core
+test: test-unit test-e2e
 
 [group("dev")]
-run:
-  .venv/bin/python -m src.core.cli
+run *args:
+  uv run python -m src.core.cli {{args}}
