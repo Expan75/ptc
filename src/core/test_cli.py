@@ -34,16 +34,13 @@ class TestCli:
             # Check that folder was created
             assert os.path.isdir(tmp_dir)
             # Check that example files were created
-            hello_path = os.path.join(tmp_dir, "hello.py")
-            welcome_path = os.path.join(tmp_dir, "welcome.py")
-            assert os.path.isfile(hello_path)
-            assert os.path.isfile(welcome_path)
+            _path = os.path.join(tmp_dir, "main.py")
+            assert os.path.isfile(_path)
             # Check file contents
-            with open(hello_path) as f:
+            with open(_path) as f:
                 content = f.read()
                 assert "@component" in content
-                assert "hello_component" in content
-            with open(welcome_path) as f:
+            with open(_path) as f:
                 content = f.read()
                 assert "@template" in content
         finally:
@@ -58,14 +55,14 @@ class TestCli:
     def test_compile_command(self):
         """Test the `ptc compile` command with .py files containing components/templates."""
         from src.core.component import _COMPONENT_REGISTRY
-        
+
         runner = CliRunner()
         tmp_dir = tempfile.mkdtemp()
         try:
             # Clear registry to test only the file being compiled
             _COMPONENT_REGISTRY.clear()
             _TEMPLATE_REGISTRY.clear()
-            
+
             # Create a test .py file with component and template
             test_content = (
                 "from src.core.component import component\n"
@@ -136,4 +133,3 @@ class TestCli:
             assert "nested_component" in result.output
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
-

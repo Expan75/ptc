@@ -1,5 +1,7 @@
 import functools
 import os
+import textwrap
+import tempfile
 from typing import Optional
 from src.core.types import Component, RenderOutputChannel
 
@@ -24,16 +26,26 @@ def component(
 
     """
 
+    def _render(render: str) -> str:
+        """Strip common leading whitespace (dedent) so the 2nd row
+        and beyond assume 0 levels of indentation. This ensures
+        component output can be executed via Python without
+        IndentationError."""
+        return textwrap.dedent(render)
+
+    # Determine the actual filepath to use for filesystem output
+    _filepath = filepath if filepath else os.path.join(tempfile.gettempdir(), "ptc_component_output.txt")
+
     if func is None or not callable(func):
         # component() or component("path") was called without a function;
         # return a decorator that will receive the function later.
         def decorator(f: Component) -> Component:
             @functools.wraps(f)
             def wrapper(*args, **kwargs):
-                render = f(*args, **kwargs)
+                render = _render(f(*args, **kwargs))
                 if output is RenderOutputChannel.FILESYSTEM:
-                    # Use a default filepath if not provided
-                    out_path = filepath or os.path.join(os.getcwd(), "component_output.txt")
+                    # Use the predetermined filepath
+                    out_path = _filepath
                     with open(out_path, "+w") as fs:
                         fs.write(render)
                 else:
@@ -49,10 +61,10 @@ def component(
     # func is the decorated function (used as @component without parentheses)
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
-        render = func(*args, **kwargs)
+        render = _render(func(*args, **kwargs))
         if output is RenderOutputChannel.FILESYSTEM:
-            # Use a default filepath if not provided
-            out_path = filepath or os.path.join(os.getcwd(), "component_output.txt")
+            # Use the predetermined filepath
+            out_path = _filepath
             with open(out_path, "+w") as fs:
                 fs.write(render)
         else:

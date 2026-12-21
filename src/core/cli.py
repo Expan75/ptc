@@ -22,6 +22,9 @@ def init_command(path: Path):
     decorated functions based on the library boilerplate.
     """
 
+    import os
+
+    # Create the directory structure
     starter_template(path)
     click.echo("Initialized folder at: " + path)
 
@@ -99,4 +102,3 @@ def _execute_python_file(filepath):
 
 if __name__ == "__main__":
     cli()
-
