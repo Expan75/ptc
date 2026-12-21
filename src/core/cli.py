@@ -3,8 +3,9 @@ import os
 import runpy
 from pathlib import Path
 
-from .component import get_components, _COMPONENT_REGISTRY
-from .template import get_templates, _TEMPLATE_REGISTRY
+from src.core.component import get_components, _COMPONENT_REGISTRY
+from src.core.template import get_templates, _TEMPLATE_REGISTRY
+from src.core.lib import starter_template
 
 
 @click.group()
@@ -15,25 +16,15 @@ def cli():
 
 @cli.command()
 @click.argument("path", type=click.Path())
-def init_command(path):
+def init_command(path: Path):
     """Initialize a new folder with example component and template.
     Creates a non-empty directory with example @component and @template
     decorated functions based on the library boilerplate.
     """
-    pathlib_path = Path(path)
-    pathlib_path.mkdir(parents=True, exist_ok=True)
 
-    # Create hello.py
-    hello_path = pathlib_path / "hello.py"
-    with open(hello_path, "w") as f:
-        f.write("from src.core import component\n\n@component\ndef hello_component() -> str:\n    return \"Hello from component!\"\n")
-
-    # Create welcome.py
-    welcome_path = pathlib_path / "welcome.py"
-    with open(welcome_path, "w") as f:
-        f.write("from src.core import template\n@template\ndef welcome_template(args: dict) -> None:\n    print(\"Welcome!\")\n")
-
+    starter_template(path)
     click.echo("Initialized folder at: " + path)
+
     return 0
 
 
@@ -104,3 +95,8 @@ def _execute_python_file(filepath):
     except Exception as e:
         click.echo(f"  Error executing {filepath}: {e}", err=True)
         return False
+
+
+if __name__ == "__main__":
+    cli()
+

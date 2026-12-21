@@ -8,6 +8,8 @@ import pytest
 from click.testing import CliRunner
 
 from src.core.cli import cli
+from src.core.component import _COMPONENT_REGISTRY
+from src.core.template import _TEMPLATE_REGISTRY
 
 
 @pytest.mark.e2e
@@ -48,6 +50,10 @@ class TestE2E:
         """ptc compile executes .py files and registers components/templates."""
         runner = CliRunner()
         try:
+            # Clear registries to test only the file being compiled
+            _COMPONENT_REGISTRY.clear()
+            _TEMPLATE_REGISTRY.clear()
+            
             # First init a directory
             init_result = runner.invoke(cli, ["init", tmp_dir])
             # Check init succeeded (exit code 0)

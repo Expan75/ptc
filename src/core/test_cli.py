@@ -7,6 +7,8 @@ import shutil
 from click.testing import CliRunner
 
 from src.core.cli import cli
+from src.core.component import _COMPONENT_REGISTRY
+from src.core.template import _TEMPLATE_REGISTRY
 
 
 class TestCli:
@@ -55,9 +57,15 @@ class TestCli:
 
     def test_compile_command(self):
         """Test the `ptc compile` command with .py files containing components/templates."""
+        from src.core.component import _COMPONENT_REGISTRY
+        
         runner = CliRunner()
         tmp_dir = tempfile.mkdtemp()
         try:
+            # Clear registry to test only the file being compiled
+            _COMPONENT_REGISTRY.clear()
+            _TEMPLATE_REGISTRY.clear()
+            
             # Create a test .py file with component and template
             test_content = (
                 "from src.core.component import component\n"

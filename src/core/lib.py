@@ -1,12 +1,10 @@
-import pathlib
-from example import hello
-from ptc.core.component import component
-from ptc.core.template import template
-from ptc.core.utils import directory
+from src.core.component import component
+from src.core.template import template
+from src.core.utils import directory
 
 
-@component("example.py")
-def _component(message: str = "hello") -> str:
+@component(filepath="main.py")
+def starter_component(message: str = "hello") -> str:
     """A hello world component serving as the python entrypoint for a library.
 
     Returns:
@@ -32,7 +30,7 @@ def _component(message: str = "hello") -> str:
 
 
 @template
-def _template(name: str) -> None:
+def starter_template(name: str) -> None:
     """A boilerplate template for creating a new library.
 
     This template sets up the basic directory structure and components
@@ -44,7 +42,7 @@ def _template(name: str) -> None:
             - filepath: The base path where the library should be created
     """
 
-    directory(name, _component)
+    directory(name, starter_component)
 
 
 class Library:
@@ -56,4 +54,3 @@ class Library:
     def __init__(self) -> None:
         self.components = []
         self.templates = []
-

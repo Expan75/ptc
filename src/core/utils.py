@@ -1,3 +1,4 @@
+import os
 import pathlib
 from .types import Component, Render, RenderOutputChannel
 
@@ -17,10 +18,10 @@ def directory(filepath: str | pathlib.Path, *components: Component) -> Render:
     """
     filepath = pathlib.Path(filepath)
     filepath.mkdir(parents=True, exist_ok=True)
+    os.chdir(filepath)
 
     # Evaluate each component (which should return a string)
     for component in components:
         component()
 
     return Render(channel=RenderOutputChannel.FILESYSTEM)
-
