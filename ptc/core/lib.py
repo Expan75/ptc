@@ -1,6 +1,6 @@
-from src.core.component import component
-from src.core.template import template
-from src.core.utils import directory
+from ptc.core.component import component
+from ptc.core.template import template
+from ptc.core.utils import directory
 
 
 @component(filepath="main.py")

@@ -40,5 +40,5 @@ class TestDirectoryUtility:
                 return "second"
 
             # Should not raise an error
-            result = directory(tmpdir, comp1, comp2)
+            directory(tmpdir, comp1, comp2)
             # Just check it doesn't crash

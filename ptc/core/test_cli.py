@@ -6,9 +6,9 @@ import shutil
 
 from click.testing import CliRunner
 
-from src.core.cli import cli
-from src.core.component import _COMPONENT_REGISTRY
-from src.core.template import _TEMPLATE_REGISTRY
+from ptc.core.cli import cli
+from ptc.core.component import _COMPONENT_REGISTRY
+from ptc.core.template import _TEMPLATE_REGISTRY
 
 
 class TestCli:
@@ -54,7 +54,6 @@ class TestCli:
 
     def test_compile_command(self):
         """Test the `ptc compile` command with .py files containing components/templates."""
-        from src.core.component import _COMPONENT_REGISTRY
 
         runner = CliRunner()
         tmp_dir = tempfile.mkdtemp()
@@ -65,8 +64,8 @@ class TestCli:
 
             # Create a test .py file with component and template
             test_content = (
-                "from src.core.component import component\n"
-                "from src.core.template import template\n"
+                "from ptc.core.component import component\n"
+                "from ptc.core.template import template\n"
                 "\n"
                 "@component\n"
                 "def hello_component() -> str:\n"
@@ -115,7 +114,7 @@ class TestCli:
             test_file = os.path.join(sub_dir, "nested.py")
             with open(test_file, "w") as f:
                 f.write(
-                    "from src.core.component import component\n"
+                    "from ptc.core.component import component\n"
                     "\n"
                     "@component\n"
                     "def nested_component() -> str:\n"

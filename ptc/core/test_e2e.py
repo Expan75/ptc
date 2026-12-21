@@ -7,9 +7,9 @@ import tempfile
 import pytest
 from click.testing import CliRunner
 
-from src.core.cli import cli
-from src.core.component import _COMPONENT_REGISTRY
-from src.core.template import _TEMPLATE_REGISTRY
+from ptc.core.cli import cli
+from ptc.core.component import _COMPONENT_REGISTRY
+from ptc.core.template import _TEMPLATE_REGISTRY
 
 
 @pytest.mark.e2e

@@ -4,23 +4,21 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = [
-    "click>=8.5.1",
-]
+dependencies = ["click>=8.5.1"]
 
 [project.scripts]
-ptc = "src.core.cli:cli"
+ptc = "ptc.core.cli:cli"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["ptc"]
 
 [dependency-groups]
 dev = [
-    "pytest>=9.0.2",
-    "pytest-cov>=7.1.0",
-    "pytest-xdist>=3.8.0",
-    "ruff>=0.15.8",
-    "ty>=0.0.26",
+  "pytest>=9.0.2",
+  "pytest-cov>=7.1.0",
+  "pytest-xdist>=3.8.0",
+  "ruff>=0.15.8",
+  "ty>=0.0.26",
 ]
 
 [tool.pytest]

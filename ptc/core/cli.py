@@ -3,9 +3,9 @@ import os
 import runpy
 from pathlib import Path
 
-from src.core.component import get_components, _COMPONENT_REGISTRY
-from src.core.template import get_templates, _TEMPLATE_REGISTRY
-from src.core.lib import starter_template
+from ptc.core.component import get_components
+from ptc.core.template import get_templates
+from ptc.core.lib import starter_template
 
 
 @click.group()
@@ -22,11 +22,9 @@ def init_command(path: Path):
     decorated functions based on the library boilerplate.
     """
 
-    import os
-
     # Create the directory structure
     starter_template(path)
-    click.echo("Initialized folder at: " + path)
+    click.echo("Initialized folder at: " + str(path))
 
     return 0
 

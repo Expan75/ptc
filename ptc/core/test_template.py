@@ -1,5 +1,5 @@
 """Tests for the @template decorator."""
-from .template import template, get_templates
+from .template import template
 
 
 class TestTemplateDecorator:

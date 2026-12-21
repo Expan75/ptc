@@ -3,7 +3,7 @@ import os
 import textwrap
 import tempfile
 from typing import Optional
-from src.core.types import Component, RenderOutputChannel
+from ptc.core.types import Component, RenderOutputChannel
 
 # Module-level registry for decorated components
 _COMPONENT_REGISTRY: list = []

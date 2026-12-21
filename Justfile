@@ -1,4 +1,4 @@
-app_dir := "src/core"
+app_dir := "ptc/core"
 app_name := "ptc"
 
 set dotenv-load
@@ -39,19 +39,20 @@ check:
 
 [group("build")]
 fix:
-  uv run ruff check {{app_dir}} --fix
+  uv run ruff check {{app_dir}} --fix --unsafe-fixes
 
 [group("test")]
 test-unit *args:
-  .venv/bin/python -m pytest -n auto -m "not e2e" src/core --cov src/core
+  uv run python -m pytest -n auto -m "not e2e" --cov {{app_dir}} 
+
 
 [group("test")]
 test-e2e *args:
-  .venv/bin/python -m pytest -n auto -m e2e src/core/test_e2e.py {{args}}
+  uv run python -m pytest -n auto -m e2e {{app_dir}} {{args}}
 
 [group("test")]
 test: test-unit test-e2e
 
 [group("dev")]
-run *args:
-  uv run python -m src.core.cli {{args}}
+run *args: sync
+  uv run python -c "import sys; from ptc.core.cli import cli; sys.argv = [\"ptc\"] + sys.argv[1:]; cli.main()" {{args}}
