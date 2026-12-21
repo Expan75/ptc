@@ -23,3 +23,4 @@ class Render:
         self, channel: RenderOutputChannel = RenderOutputChannel.FILESYSTEM
     ) -> None:
         self.channel = channel
+

@@ -1,11 +1,12 @@
+from typing import Callable
 import click
-import os
-import runpy
 from pathlib import Path
-
-from ptc.core.component import get_components
-from ptc.core.template import get_templates
+from core.lib import Library
 from ptc.core.lib import starter_template
+
+
+def fmt(f: Callable) -> str:
+    return f"{f.__name__}: {str(f.__doc__).split('\n')[0]}"
 
 
 @click.group()
@@ -16,7 +17,7 @@ def cli():
 
 @cli.command()
 @click.argument("path", type=click.Path())
-def init_command(path: Path):
+def init(path: Path):
     """Initialize a new folder with example component and template.
     Creates a non-empty directory with example @component and @template
     decorated functions based on the library boilerplate.
@@ -26,8 +27,6 @@ def init_command(path: Path):
     starter_template(path)
     click.echo("Initialized folder at: " + str(path))
 
-    return 0
-
 
 @cli.command()
 @click.argument("path", type=click.Path(exists=True))
@@ -36,66 +35,20 @@ def compile(path):
     Also registers any @component and @template decorated functions
     found in the executed files.
     """
-    py_files = _find_python_files(path)
 
-    if not py_files:
-        click.echo(f"No .py files found in: {path}")
-        return
+    lib = Library.compile(path)
 
-    click.echo(f"Found {len(py_files)} .py file(s) in: {path}")
-    click.echo("-" * 40)
-
-    success_count = 0
-    error_count = 0
-
-    for py_file in py_files:
-        if _execute_python_file(py_file):
-            success_count += 1
-        else:
-            error_count += 1
-
-    click.echo("-" * 40)
-    click.echo(f"Done: {success_count} succeeded, {error_count} failed")
-
-    # Report registered components and templates
-    components = get_components()
-    templates = get_templates()
-
-    if components or templates:
-        click.echo("")
+    # print a table
+    if lib.components or lib.templates:
         click.echo("Registered items:")
-        if components:
-            click.echo(f"  Components ({len(components)}):")
-            for comp in components:
-                name = comp.__name__
-                click.echo(f"    - {name}")
-        if templates:
-            click.echo(f"  Templates ({len(templates)}):")
-            for tmpl in templates:
-                name = tmpl.__name__
-                click.echo(f"    - {name}")
-
-
-def _find_python_files(base_path):
-    """Recursively find all .py files under base_path."""
-    py_files = []
-    for root, _dirs, files in os.walk(base_path):
-        for f in files:
-            if f.endswith(".py"):
-                py_files.append(os.path.join(root, f))
-    return py_files
-
-
-def _execute_python_file(filepath):
-    """Execute a Python file and return its output."""
-    click.echo(f"  Executing: {filepath}")
-    try:
-        # Use runpy to execute the script with __name__ set to __main__
-        runpy.run_path(filepath, run_name="__main__")
-        return True
-    except Exception as e:
-        click.echo(f"  Error executing {filepath}: {e}", err=True)
-        return False
+        if lib.components:
+            click.echo(f"  Components ({len(lib.components)}):")
+            for comp in lib.components.values():
+                click.echo(f"    - {fmt(comp)}")
+        if lib.templates:
+            click.echo(f"  Templates ({len(lib.templates)}):")
+            for tmpl in lib.templates.values():
+                click.echo(f"    - {fmt(tmpl)}")
 
 
 if __name__ == "__main__":

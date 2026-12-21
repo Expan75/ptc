@@ -1,10 +1,10 @@
-from ptc.core.component import component
-from ptc.core.template import template
-from ptc.core.utils import directory
 
+from ptc import component, template, directory
 
 @component("main.py")
 def entrypoint(message: str = "hello") -> str:
+    """Entrypoint of a python app"""
+
     return """ 
         def main():
             print("hello, world")
@@ -13,7 +13,8 @@ def entrypoint(message: str = "hello") -> str:
             main()
     """
 
-
 @template
 def python_app(name: str):
+    """A most basic python application"""
+
     directory(name, entrypoint)

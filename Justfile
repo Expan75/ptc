@@ -55,4 +55,4 @@ test: test-unit test-e2e
 
 [group("dev")]
 run *args: sync
-  uv run python -c "import sys; from ptc.core.cli import cli; sys.argv = [\"ptc\"] + sys.argv[1:]; cli.main()" {{args}}
+  uv run python -m ptc.core.cli {{args}}
