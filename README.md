@@ -4,6 +4,10 @@
 
 PTC is a framework but building templates using components defined as python functions. Once defined, _components_ can be composed into _templates_. Both templates and components can be exported and consumed in the form of a library as a normal python package.
 
+### Case study 1: maintaining template parity three runtimes with shared CI/CD and Terraform boilerplate
+
+### Case study 2
+
 ## Why
 
 In an LLM era, its easy for code to sprawl, limiting the ability for platform level cohesion, especially across multiple codebases. While a lot can be accomplished via a combination of traditional QA flows (linters etc.) and agent guardrails, I personally found it difficult to express completely without relying on some form of templating.
@@ -50,7 +54,7 @@ if __name__ == "__main__":
   main()
 ```
 
-2. Templates - functions composing multiple components into a filesystem hierarchy
+#### 2. Templates - functions composing multiple components into a filesystem hierarchy
 
 ```python
 from ptc.core import directory, template
@@ -67,7 +71,7 @@ def python_app(args: TemplateArgs) -> Render:
 
 Renders the above component in the context of a filesystem based on some initial path.
 
-3. Libraries - a collection of templates and components meant for consumption
+#### 3. Libraries - a collection of templates and components meant for consumption
 
 ```bash
 ptc init acme
