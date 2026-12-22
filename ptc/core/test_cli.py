@@ -33,14 +33,16 @@ class TestCli:
             assert result.exit_code == 0
             # Check that folder was created
             assert os.path.isdir(tmp_dir)
-            # Check that example files were created
-            _path = os.path.join(tmp_dir, "main.py")
-            assert os.path.isfile(_path)
+            # Check that example files were created (new structure: components.py and templates.py)
+            components_path = os.path.join(tmp_dir, "components.py")
+            templates_path = os.path.join(tmp_dir, "templates.py")
+            assert os.path.isfile(components_path)
+            assert os.path.isfile(templates_path)
             # Check file contents
-            with open(_path) as f:
+            with open(components_path) as f:
                 content = f.read()
                 assert "@component" in content
-            with open(_path) as f:
+            with open(templates_path) as f:
                 content = f.read()
                 assert "@template" in content
         finally:

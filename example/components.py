@@ -1,5 +1,6 @@
 
-from ptc import component, template, directory
+from ptc import component 
+
 
 @component("main.py")
 def entrypoint(message: str = "hello") -> str:
@@ -7,14 +8,8 @@ def entrypoint(message: str = "hello") -> str:
 
     return """ 
         def main():
-            print("hello, world")
+            print(f"hello, world")
 
         if __name__ == "__main__":
             main()
     """
-
-@template
-def python_app(name: str):
-    """A most basic python application"""
-
-    directory(name, entrypoint)

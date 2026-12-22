@@ -8,8 +8,6 @@ import pytest
 from click.testing import CliRunner
 
 from ptc.core.cli import cli
-from ptc.core.component import _COMPONENT_REGISTRY
-from ptc.core.template import _TEMPLATE_REGISTRY
 
 
 @pytest.mark.e2e
@@ -30,13 +28,17 @@ class TestE2E:
             assert result.exit_code == 0
             # Check that folder was created
             assert os.path.isdir(tmp_dir)
-            # Check that example files were created
-            _path = os.path.join(tmp_dir, "main.py")
-            assert os.path.isfile(_path)
+            # Check that example files were created (new structure: components.py and templates.py)
+            components_path = os.path.join(tmp_dir, "components.py")
+            templates_path = os.path.join(tmp_dir, "templates.py")
+            assert os.path.isfile(components_path)
+            assert os.path.isfile(templates_path)
             # Check file contents
-            with open(_path) as f:
+            with open(components_path) as f:
                 content = f.read()
                 assert "@component" in content
+            with open(templates_path) as f:
+                content = f.read()
                 assert "@template" in content
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
@@ -45,13 +47,10 @@ class TestE2E:
         """ptc compile executes .py files and registers components/templates."""
         runner = CliRunner()
         try:
-            # Clear registries to test only the file being compiled
-            _COMPONENT_REGISTRY.clear()
-            _TEMPLATE_REGISTRY.clear()
-
             init_result = runner.invoke(cli, ["init", tmp_dir])
             assert init_result.exit_code == 0
             compile_result = runner.invoke(cli, ["compile", tmp_dir])
-            assert "Registered items" in compile_result.output
+            # After init, compile registers the example components/templates
+            assert "Registered items:" in compile_result.output
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)

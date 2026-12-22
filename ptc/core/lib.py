@@ -9,31 +9,52 @@ from ptc.core.component import get_components
 from ptc.core.template import get_templates
 
 
-PADDING = 40
+@component(filepath="__init__.py")
+def pymodule() -> str:
+    return ""
 
 
-@component(filepath="main.py")
-def starter_component(message: str = "hello") -> str:
-    """A hello world component serving as the python entrypoint for a library.
+@component(filepath="components.py")
+def starter_component() -> str:
+    """Meta component that contains a component and a template
+
+    Used to spawn a fresh PTC library.
 
     Returns:
-        str: A greeting string.
+        str: rendered component
     """
-    return f'''
-        from ptc import component, template, directory
-    
+    return '''
+        from ptc import component 
+   
+        
         @component("main.py")
         def entrypoint(message: str = "hello") -> str:
             """Entrypoint of a python app"""
 
             return """ 
                 def main():
-                    print("{message}, world")
+                    print(f"hello, world")
 
                 if __name__ == "__main__":
                     main()
             """
+    '''
 
+
+@component(filepath="templates.py")
+def starter_template() -> str:
+    """Meta component that contains a component and a template
+
+    Used to spawn a fresh PTC library.
+
+    Returns:
+        str: rendered component
+    """
+    return '''
+        from ptc import template, directory
+        from .components import entrypoint
+
+        
         @template
         def python_app(name: str):
             """A most basic python application"""
@@ -43,7 +64,7 @@ def starter_component(message: str = "hello") -> str:
 
 
 @template
-def starter_template(name: str | Path) -> None:
+def starter_library(name: str | Path) -> None:
     """A boilerplate template for creating a new library.
 
     This template sets up the basic directory structure and components
@@ -55,7 +76,7 @@ def starter_template(name: str | Path) -> None:
             - filepath: The base path where the library should be created
     """
 
-    directory(name, starter_component)
+    directory(name, pymodule, starter_component, starter_template)
 
 
 class Library:
@@ -63,7 +84,6 @@ class Library:
 
     components: dict[str, Component]
     templates: dict[str, Template]
-    errors: list
 
     def __init__(
         self,
@@ -77,7 +97,7 @@ class Library:
     def _find_python_files(cls, base_path):
         """Recursively find all .py files under base_path."""
         py_files = []
-        for root, _dirs, files in os.walk(base_path):
+        for root, _, files in os.walk(base_path):
             for f in files:
                 if f.endswith(".py"):
                     py_files.append(os.path.join(root, f))
@@ -100,14 +120,9 @@ class Library:
         if not py_files:
             return Library()
 
-        success_count = 0
-        error_count = 0
-
         for py_file in py_files:
             if cls._execute_python_file(py_file):
-                success_count += 1
-            else:
-                error_count += 1
+                pass
 
         components = {c.__name__: c for c in get_components()}
         templates = {t.__name__: t for t in get_templates()}

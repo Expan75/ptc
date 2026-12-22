@@ -6,7 +6,7 @@ from ptc.core import directory, component, template
 
 @component(filename="main.py")
 def entrypoint(message: str) -> str:
-  """hello world entrypoint for a python app"""
+  """hello world entrypoint for a Python app"""
 
   return f'''
     def main():

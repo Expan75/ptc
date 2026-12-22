@@ -14,7 +14,7 @@ init:
 
 [group("install")]
 sync:
-  uv sync
+  @uv sync
 
 [group("install")]
 upgrade:
@@ -31,11 +31,6 @@ clean:
 [group("build")]
 build: clean sync
   uv build
-
-[group("build")]
-dev: sync
-  docker compose up -d
-  uv run {{app_dir}}.app:app run --debug --reload
 
 [group("build")]
 check:
@@ -60,4 +55,4 @@ test: test-unit test-e2e
 
 [group("dev")]
 run *args: sync
-  uv run python -m ptc.core.cli {{args}}
+  @uv run python -m ptc.core.cli {{args}}
